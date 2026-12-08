@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="dish" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Protocols that record no token yet, ranked by what a launch could be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="method">
+  <h2>How the value is derived</h2>
+  <p><strong>Implied value = TVL × category multiple × growth × age × breadth.</strong>
+  The category multiple is the median market-cap/TVL of protocols in the same category whose token
+  already trades in this snapshot (ratios winsorised at 3×), shrunk strongly toward the overall median when a category has few examples.
+  Growth is the seven-day TVL change, clamped to ±30% and worth at most ±15%. Age rewards a long
+  tokenless record (0.85× new, up to 1.15× at three years). Breadth adds 2% per extra chain, capped at 20%.
+  No name is hardcoded: every figure comes from the sealed snapshot, and a protocol is described as
+  <em>recording</em> no token, never as proven to have none.</p>
+</section>
+
+<section class="spotlight" id="spotlight"></section>
+
+<section class="controls">
+  <label>Search <input id="q" type="search" placeholder="name, slug, chain…"></label>
+  <label>Tier
+    <select id="tier">
+      <option value="">Watchlist + early</option>
+      <option value="watchlist">Watchlist only</option>
+      <option value="early">Early only</option>
+    </select>
+  </label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label>Sort
+    <select id="sort">
+      <option value="rank">Rank (implied value)</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day growth</option>
+      <option value="age">Longest tokenless</option>
+      <option value="name">Name</option>
+    </select>
+  </label>
+  <span class="count" id="count"></span>
+</section>
+
+<main class="layout">
+  <section class="board">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Implied value</th><th>TVL</th>
+        <th>7d</th><th>Multiple</th><th>Tokenless</th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches those filters. Loosen one and the radar fills again.</p>
+  </section>
+  <aside class="detail" id="detail"></aside>
+</main>
+
+<section class="live">
+  <h2>Already trading — kept off the board</h2>
+  <p>These protocols' tokens already trade, so they are not launches still to come. They are shown
+  separately because they calibrate the model: their market-cap/TVL ratios are the multiples above.</p>
+  <div class="livegrid" id="live"></div>
+</section>
+
+<footer>
+  <p>Snapshot: DefiLlama protocols at or above $5M TVL, sealed by the house. Implied value is this
+  radar's own claim about a hypothetical launch at today's record, not a prediction that a token
+  will be issued, and not financial advice. Points create no entitlement to tokens.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
